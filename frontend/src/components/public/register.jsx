@@ -1,6 +1,7 @@
 
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { Eye, EyeOff } from 'lucide-react';
 import ReCAPTCHA from "react-google-recaptcha";
 import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
@@ -26,6 +27,7 @@ const Register = () => {
   const [recaptchaToken, setRecaptchaToken] = useState(null);
   const [loading, setLoading] = useState(false);
   const [csrfToken, setCsrfToken] = useState("");
+  const [showPasswords, setShowPasswords] = useState({ password: false, confirmPassword: false });
 
   // Fetch CSRF token on component mount
   useEffect(() => {
@@ -245,14 +247,23 @@ const Register = () => {
 
           <div className="mb-4 w-full">
             <label className="block text-gray-700 font-medium text-center">Password</label>
-            <input
-              type="password"
-              name="password"
-              value={formData.password}
-              onChange={handleChange}
-              className="w-full text-black p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-              placeholder="Enter password"
-            />
+            <div className="relative">
+              <input
+                type={showPasswords.password ? 'text' : 'password'}
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
+                className="w-full text-black p-3 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                placeholder="Enter password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPasswords({ ...showPasswords, password: !showPasswords.password })}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+              >
+                {showPasswords.password ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
             {errors.password && <p className="text-red-500 text-sm text-center">{errors.password}</p>}
             <div className="mt-2 text-sm text-gray-500 text-center">
               <p>Password requirements:</p>
@@ -281,14 +292,23 @@ const Register = () => {
 
           <div className="mb-4 w-full">
             <label className="block text-gray-700 font-medium text-center">Confirm Password</label>
-            <input
-              type="password"
-              name="confirmPassword"
-              value={formData.confirmPassword}
-              onChange={handleChange}
-              className="w-full text-black p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
-              placeholder="Confirm password"
-            />
+            <div className="relative">
+              <input
+                type={showPasswords.confirmPassword ? 'text' : 'password'}
+                name="confirmPassword"
+                value={formData.confirmPassword}
+                onChange={handleChange}
+                className="w-full text-black p-3 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                placeholder="Confirm password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPasswords({ ...showPasswords, confirmPassword: !showPasswords.confirmPassword })}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+              >
+                {showPasswords.confirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
             {errors.confirmPassword && <p className="text-red-500 text-sm text-center">{errors.confirmPassword}</p>}
           </div>
 

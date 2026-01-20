@@ -24,7 +24,7 @@ class SecurityTester {
         return results;
     }
 
-    // Test XSS protection
+    // Test XSS 
     static async testXSS(req, res) {
         const testPayloads = [
             "<script>alert('XSS')</script>",

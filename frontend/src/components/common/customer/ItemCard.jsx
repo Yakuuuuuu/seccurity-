@@ -139,6 +139,12 @@ const ItemCard = ({ item, customerId }) => {
         },
         onSuccess: () => {
             toast.success('Item added to cart successfully.', { autoClose: 4000 });
+            try {
+                localStorage.setItem('cartDirty', 'true');
+                window.dispatchEvent(new Event('cart-update'));
+            } catch (e) {
+                console.warn('Could not set cartDirty flag', e);
+            }
         },
         onError: (error) => {
             console.error('ItemCard.jsx: Error adding to cart:', error.response?.data || error.message);

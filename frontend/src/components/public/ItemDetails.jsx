@@ -78,6 +78,12 @@ const ItemDetails = () => {
                 quantity,
             });
             toast.success("Item added to cart successfully.");
+            try {
+                localStorage.setItem('cartDirty', 'true');
+                window.dispatchEvent(new Event('cart-update'));
+            } catch (e) {
+                console.warn('Could not set cartDirty flag', e);
+            }
         } catch (error) {
             console.error("Error adding to cart:", error);
             toast.error("Failed to add item to cart.");

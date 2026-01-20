@@ -190,13 +190,13 @@ const Checkout = () => {
                             <div className="bg-gray-50 p-6 rounded-lg shadow-sm border border-gray-300">
                                 <h3 className="text-xl font-semibold mb-4">Billing Details</h3>
                                 <div className="space-y-4">
-                                    <input type="text" name="fullName" placeholder="Full Name" value={billingDetails.fullName} onChange={handleInputChange} className="w-full p-3 border border-gray-400 rounded-md" />
-                                    <input type="email" name="email" placeholder="Email Address" value={billingDetails.email} onChange={handleInputChange} className="w-full p-3 border border-gray-400 rounded-md" />
-                                    <input type="text" name="phone" placeholder="Phone Number" value={billingDetails.phone} onChange={handleInputChange} className="w-full p-3 border border-gray-400 rounded-md" />
-                                    <input type="text" name="address" placeholder="Street Address" value={billingDetails.address} onChange={handleInputChange} className="w-full p-3 border-gray-400 border rounded-md" />
+                                    <input type="text" name="fullName" placeholder="Full Name" value={billingDetails.fullName} onChange={handleInputChange} className="w-full p-3 border border-gray-300 rounded-md" />
+                                    <input type="email" name="email" placeholder="Email Address" value={billingDetails.email} onChange={handleInputChange} className="w-full p-3 border border-gray-300 rounded-md" />
+                                    <input type="text" name="phone" placeholder="Phone Number" value={billingDetails.phone} onChange={handleInputChange} className="w-full p-3 border border-gray-300 rounded-md" />
+                                    <input type="text" name="address" placeholder="Street Address" value={billingDetails.address} onChange={handleInputChange} className="w-full p-3 border border-gray-300 rounded-md" />
                                     <div className="grid grid-cols-2 gap-4">
-                                        <input type="text" name="city" placeholder="City" value={billingDetails.city} onChange={handleInputChange} className="w-full p-3 border border-gray-400 rounded-md" />
-                                        <input type="text" name="zipCode" placeholder="Zip Code" value={billingDetails.zipCode} onChange={handleInputChange} className="w-full p-3 border border-gray-400 rounded-md" />
+                                        <input type="text" name="city" placeholder="City" value={billingDetails.city} onChange={handleInputChange} className="w-full p-3 border border-gray-300 rounded-md" />
+                                        <input type="text" name="zipCode" placeholder="Zip Code" value={billingDetails.zipCode} onChange={handleInputChange} className="w-full p-3 border border-gray-300 rounded-md" />
                                     </div>
                                 </div>
                             </div>
@@ -208,7 +208,7 @@ const Checkout = () => {
                                         <div className="flex items-center">
                                             <input type="radio" name="paymentMethod" value="stripe" checked={paymentMethod === "stripe"} onChange={() => handlePaymentChange("stripe")} className="hidden" />
                                             <span className="w-5 h-5 border-2 border-gray-400 rounded-full flex justify-center items-center mr-3">
-                                                {paymentMethod === "stripe" && <span className="w-3 h-3 bg-green-600 rounded-full"></span>}
+                                                {paymentMethod === "stripe" && <span className="w-3 h-3 bg-blue-600 rounded-full"></span>}
                                             </span>
                                             <span className="text-gray-800 font-medium">💳 Stripe Payment</span>
                                         </div>

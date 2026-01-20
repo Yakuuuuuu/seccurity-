@@ -1,5 +1,5 @@
 import { Search, ShoppingCart, User } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { confirmAlert } from "react-confirm-alert";
 import "react-confirm-alert/src/react-confirm-alert.css";
 import { VscHeart } from "react-icons/vsc";
@@ -12,6 +12,24 @@ const Navbar = () => {
     const { isAuthenticated, logout } = useAuth();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [searchQuery, setSearchQuery] = useState("");
+    const [cartDirty, setCartDirty] = useState(localStorage.getItem('cartDirty') === 'true');
+
+    useEffect(() => {
+        const handleStorage = (e) => {
+            if (e.key === 'cartDirty') {
+                setCartDirty(localStorage.getItem('cartDirty') === 'true');
+            }
+        };
+        const handleCartUpdate = () => setCartDirty(localStorage.getItem('cartDirty') === 'true');
+        window.addEventListener('storage', handleStorage);
+        window.addEventListener('cart-update', handleCartUpdate);
+        // ensure state is correct on mount
+        handleCartUpdate();
+        return () => {
+            window.removeEventListener('storage', handleStorage);
+            window.removeEventListener('cart-update', handleCartUpdate);
+        };
+    }, []);
 
     const handleLogout = () => {
         confirmAlert({
@@ -90,6 +108,9 @@ const Navbar = () => {
                     </Link>
                     <Link to="/cart" className="p-2 text-gray-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all relative">
                         <ShoppingCart className="w-6 h-6" />
+                        {cartDirty && (
+                            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 bg-red-600 rounded-full ring-2 ring-white" />
+                        )}
                     </Link>
                     {isAuthenticated ? (
                         <div className="relative">

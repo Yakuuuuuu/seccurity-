@@ -121,13 +121,13 @@ const OrderSuccess = () => {
             <div className="bg-gray-100 min-h-screen flex flex-col justify-center items-center py-20">
                 <div className="bg-white p-12 rounded-xl shadow-xl text-center max-w-lg w-full border border-gray-200">
                     <div className="flex justify-center mb-6">
-                        <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
-                            <svg className="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center">
+                            <svg className="w-12 h-12 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                             </svg>
                         </div>
                     </div>
-                    <h2 className="text-3xl font-bold text-[#00bf63] mb-4">
+                    <h2 className="text-3xl font-bold text-blue-700 mb-4">
                         {sessionId ? "Payment Successful!" : "Order Placed Successfully!"}
                     </h2>
                     <p className="text-lg text-gray-700 mb-8">
@@ -145,7 +145,7 @@ const OrderSuccess = () => {
                     <div className="space-x-4">
                         <button
                             onClick={handleGoHome}
-                            className="bg-[#00bf63] text-white px-8 py-4 rounded-lg text-lg shadow-md hover:bg-[#009f4e] transition ease-in-out duration-200 font-semibold"
+                            className="btn-hero text-white px-8 py-4 rounded-lg text-lg shadow-md hover:brightness-95 transition ease-in-out duration-200 font-semibold"
                         >
                             Back to Home
                         </button>

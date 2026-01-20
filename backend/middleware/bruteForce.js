@@ -1,10 +1,9 @@
 const rateLimit = require('express-rate-limit');
 const ActivityLog = require('../models/activityLog');
 
-// Enhanced Brute-Force Prevention for Login
 exports.loginLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 5, // Limit each IP to 5 login attempts per windowMs
+    windowMs: 15 * 60 * 1000, 
+    max: 5,
     message: {
         success: false,
         message: "Too many login attempts from this IP, please try again after 15 minutes",
@@ -14,7 +13,6 @@ exports.loginLimiter = rateLimit({
     handler: async (req, res) => {
         const ipAddress = req.ip || req.connection.remoteAddress || 'unknown';
         
-        // Log brute-force attempt
         try {
             await ActivityLog.create({
                 action: "Brute-Force Attempt",
@@ -38,7 +36,7 @@ exports.loginLimiter = rateLimit({
 // Brute-Force Prevention for Registration
 exports.registerLimiter = rateLimit({
     windowMs: 60 * 60 * 1000, // 1 hour
-    max: 3, // Limit each IP to 3 registration attempts per hour
+    max: 3, 
     message: {
         success: false,
         message: "Too many registration attempts from this IP, please try again later",

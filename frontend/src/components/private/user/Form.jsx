@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaCog } from 'react-icons/fa';
+import { Eye, EyeOff } from 'lucide-react';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -15,6 +16,7 @@ const Settings = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
     const [profilePic, setProfilePic] = useState('/src/assets/images/profile.png');
+    const [showPasswords, setShowPasswords] = useState({ oldPassword: false, newPassword: false, confirmPassword: false });
     const fileInputRef = useRef(null);
 
     useEffect(() => {
@@ -255,35 +257,62 @@ const Settings = () => {
                 <form>
                     <div className="mb-4">
                         <label htmlFor="oldPassword" className="block text-sm font-medium text-gray-700">Old Password</label>
-                        <input
-                            type="password"
-                            id="oldPassword"
-                            value={userData.oldPassword}
-                            onChange={(e) => setUserData({ ...userData, oldPassword: e.target.value })}
-                            className="mt-1 p-2 w-full border border-gray-300 rounded-md"
-                        />
+                        <div className="relative">
+                            <input
+                                type={showPasswords.oldPassword ? 'text' : 'password'}
+                                id="oldPassword"
+                                value={userData.oldPassword}
+                                onChange={(e) => setUserData({ ...userData, oldPassword: e.target.value })}
+                                className="mt-1 p-2 pr-10 w-full border border-gray-300 rounded-md"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPasswords({ ...showPasswords, oldPassword: !showPasswords.oldPassword })}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                            >
+                                {showPasswords.oldPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
+                        </div>
                     </div>
 
                     <div className="mb-4">
                         <label htmlFor="newPassword" className="block text-sm font-medium text-gray-700">New Password</label>
-                        <input
-                            type="password"
-                            id="newPassword"
-                            value={userData.newPassword}
-                            onChange={(e) => setUserData({ ...userData, newPassword: e.target.value })}
-                            className="mt-1 p-2 w-full border border-gray-300 rounded-md"
-                        />
+                        <div className="relative">
+                            <input
+                                type={showPasswords.newPassword ? 'text' : 'password'}
+                                id="newPassword"
+                                value={userData.newPassword}
+                                onChange={(e) => setUserData({ ...userData, newPassword: e.target.value })}
+                                className="mt-1 p-2 pr-10 w-full border border-gray-300 rounded-md"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPasswords({ ...showPasswords, newPassword: !showPasswords.newPassword })}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                            >
+                                {showPasswords.newPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
+                        </div>
                     </div>
 
                     <div className="mb-4">
                         <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">Confirm Password</label>
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            value={userData.confirmPassword}
-                            onChange={(e) => setUserData({ ...userData, confirmPassword: e.target.value })}
-                            className="mt-1 p-2 w-full border border-gray-300 rounded-md"
-                        />
+                        <div className="relative">
+                            <input
+                                type={showPasswords.confirmPassword ? 'text' : 'password'}
+                                id="confirmPassword"
+                                value={userData.confirmPassword}
+                                onChange={(e) => setUserData({ ...userData, confirmPassword: e.target.value })}
+                                className="mt-1 p-2 pr-10 w-full border border-gray-300 rounded-md"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPasswords({ ...showPasswords, confirmPassword: !showPasswords.confirmPassword })}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                            >
+                                {showPasswords.confirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
+                        </div>
                         {errorMessage && <p className="text-red-500 text-sm mt-1">{errorMessage}</p>}
                     </div>
 

@@ -1,19 +1,12 @@
-// utils/sendEmail.js
 const nodemailer = require('nodemailer');
 
-/**
- * sendEmail with SMTP (nodemailer) and optional SendGrid fallback.
- * If SENDGRID_API_KEY is provided in env and SMTP fails, the function will attempt SendGrid.
- */
+
 const sendEmail = async (options) => {
-  // Validate SMTP-related env vars only when using SMTP
   const smtpRequired = ['EMAIL_HOST', 'EMAIL_PORT', 'EMAIL_USER', 'EMAIL_PASS', 'EMAIL_FROM'];
   const missingSmtpVars = smtpRequired.filter((k) => !process.env[k]);
 
-  // Helper to attempt send via SendGrid
   const trySendGrid = async (opts, originalError) => {
     if (!process.env.SENDGRID_API_KEY) {
-      // No SendGrid configured
       const e = new Error(originalError?.message || 'No SMTP and no SendGrid configured');
       e.original = originalError;
       throw e;
@@ -42,7 +35,6 @@ const sendEmail = async (options) => {
     }
   };
 
-  // If SMTP env vars are missing, skip SMTP and try SendGrid immediately
   if (missingSmtpVars.length > 0) {
     console.warn('\u26a0\ufe0f SMTP env missing, attempting SendGrid if configured');
     return trySendGrid(options, new Error(`Missing SMTP env variables: ${missingSmtpVars.join(', ')}`));

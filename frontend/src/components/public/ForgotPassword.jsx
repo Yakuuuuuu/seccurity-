@@ -108,7 +108,7 @@ const ForgotPassword = () => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full p-3 text-black border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-[#00bf63]"
+              className="w-full p-3 text-black border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Enter email"
             />
             {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
@@ -116,7 +116,7 @@ const ForgotPassword = () => {
           <button
             type="submit"
             disabled={loading || isCsrfLoading}
-            className={`w-full p-3 rounded-lg font-semibold text-white transition ${loading || isCsrfLoading ? 'bg-[#009f4e] cursor-not-allowed' : 'bg-[#00bf63] hover:bg-[#009f4e]'
+            className={`w-full p-3 rounded-lg font-semibold text-white transition ${loading || isCsrfLoading ? 'bg-blue-400 cursor-not-allowed' : 'btn-hero hover:brightness-95'
               }`}
           >
             {loading ? (
@@ -148,7 +148,7 @@ const ForgotPassword = () => {
         </form>
         <p className="text-center text-sm text-gray-500 mt-4">
           Back to{' '}
-          <Link to="/login" className="text-[#00bf63] font-medium hover:underline">
+          <Link to="/login" className="text-blue-700 font-medium hover:underline">
             Log in
           </Link>
         </p>

@@ -88,6 +88,67 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+:root {
+  --hero-from: #2563eb; /* blue-600 */
+  --hero-via: #1e40af;  /* blue-700 */
+  --hero-to: #3730a3;   /* indigo-800 */
+  --hero-accent: #fcd34d; /* yellow-300 */
+  --hero-text-soft: #bfdbfe; /* blue-100 */
+}
+
+/* Apply hero gradient as page background so pages match the hero look */
+html, body, #root {
+  height: 100%;
+}
+body {
+  /* Neutral, professional page background; keep hero for the component only */
+  background-color: #f8fafc; /* Tailwind gray-50 */
+  color: #0f172a; /* primary text color */
+}
+
+/* Make common white panels stand out on the gradient */
+.card-bg {
+  background-color: #ffffff; /* solid white cards for professional contrast */
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  border-radius: 0.5rem;
+}
+
+/* Lightweight overrides for frequently used utility classes to align with hero colors */
+.bg-blue-600 { background-color: var(--hero-from) !important; }
+.from-blue-600 { --tw-gradient-from: var(--hero-from) !important; }
+.to-indigo-700 { --tw-gradient-to: var(--hero-to) !important; }
+.text-blue-700 { color: var(--hero-via) !important; }
+.text-blue-100 { color: var(--hero-text-soft) !important; }
+.text-yellow-300 { color: var(--hero-accent) !important; }
+.bg-white { background-color: rgba(255,255,255,0.98) !important; }
+
+/* Primary buttons that used the blue gradient in hero */
+.btn-hero {
+  background: linear-gradient(90deg, var(--hero-from), var(--hero-via));
+  color: white;
+}
+.btn-hero:hover { filter: brightness(1.05); }
+
+/* react-toastify overrides: match toast colors to hero theme */
+.Toastify__toast--success {
+  background: linear-gradient(90deg, var(--hero-from), var(--hero-via)) !important;
+  color: #fff !important;
+}
+.Toastify__toast--error {
+  background: linear-gradient(90deg, #ef4444, #dc2626) !important;
+  color: #fff !important;
+}
+.Toastify__toast--info {
+  background: linear-gradient(90deg, #06b6d4, #0ea5e9) !important;
+  color: #fff !important;
+}
+.Toastify__progress-bar {
+  background: rgba(255,255,255,0.9) !important;
+}
+.Toastify__close-button svg {
+  fill: #fff !important;
+}
+
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;

@@ -39,6 +39,12 @@ const Cart = () => {
 
     const handleProceedToCheckout = async () => {
         localStorage.setItem("cartItems", JSON.stringify(cartItems));
+        try {
+            localStorage.removeItem('cartDirty');
+            window.dispatchEvent(new Event('cart-update'));
+        } catch (e) {
+            console.warn('Could not clear cartDirty flag', e);
+        }
         navigate("/checkout");
 
         const userId = localStorage.getItem("userId"); // Retrieve userId
